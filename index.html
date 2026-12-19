@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mémo Arrêté 1986</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#d32f2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arrêté 1986">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d32f2f'/%3E%3Cpath d='M18 48V24l14-8 14 8v24H18z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d32f2f'/%3E%3Cpath d='M18 48V24l14-8 14 8v24H18z' fill='%23ffffff'/%3E%3Cpath d='M32 23c-5 5-8 9-8 14a8 8 0 0 0 16 0c0-3-1.5-5.5-3-7.5-.5 2-1.5 3-2.5 3-1.5-2.5-2.5-5.5-2.5-9.5z' fill='%23d32f2f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --primary: #d32f2f;
+      --primary-dark: #9a0007;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #212121;
+      --muted: #666666;
+      --border: #e0e0e0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 0; background: var(--bg); color: var(--text); padding-bottom: 75px; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .app-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22));
+    }
+    header h1 { margin: 0; font-size: 1.18rem; letter-spacing: 0.01em; }
+    header p { margin: 3px 0 0; font-size: 0.8rem; opacity: 0.92; }
+    .container { padding: 15px; max-width: 600px; margin: auto; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.2s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .card { background: var(--card); border-radius: 10px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 4px solid var(--primary); }
+    .card h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--primary-dark); }
+    .card p { margin: 5px 0; font-size: 0.92rem; line-height: 1.4; }
+    .badge { display: inline-block; background: #ffebee; color: var(--primary-dark); padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: bold; margin: 2px 4px 2px 0; }
+
+    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 0.95rem; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: white;
+    }
+    button.btn {
+      width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: bold; margin-top: 15px; cursor: pointer;
+    }
+    button.btn:active { background: var(--primary-dark); }
+
+    .result-box { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 15px; border-radius: 8px; margin-top: 15px; display: none; }
+    .result-box h3 { margin: 0 0 6px; color: #1b5e20; }
+
+    .search-bar { margin-bottom: 15px; }
+    .accordion { background: white; border-radius: 8px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .accordion-header { padding: 14px; font-weight: bold; display: flex; justify-content: space-between; cursor: pointer; background: #fff; border-bottom: 1px solid #f0f0f0; }
+    .accordion-body { padding: 14px; display: none; font-size: 0.9rem; line-height: 1.5; background: #fafafa; }
+    .accordion-body.open { display: block; }
+
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid var(--border); z-index: 20; box-shadow: 0 -2px 5px rgba(0,0,0,0.05); }
+    nav.bottom-nav button { flex: 1; background: none; border: none; padding: 10px 5px; font-size: 0.78rem; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    nav.bottom-nav button.active { color: var(--primary); font-weight: bold; }
+    nav.bottom-nav span.icon { font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Logo Mémo Arrêté 1986">
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="#ffffff" />
+      <path d="M16 49V25l16-10 16 10v24H16z" fill="#fdecea" stroke="#b71c1c" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M23 49V31h4v18M37 49V31h4v18" stroke="#d32f2f" stroke-width="2.2" stroke-linecap="round" opacity="0.45" />
+      <path d="M32 21c-6.2 6.2-10 11.4-10 17a10 10 0 0 0 20 0c0-3.8-1.9-7.1-3.9-9.8-.6 2.8-2 4.3-3.4 4.3-1.6-3.3-2.7-7-2.7-11.5z" fill="#d32f2f" />
+      <path d="M32 33c-2.6 2.8-4.2 5.2-4.2 7.6a4.2 4.2 0 0 0 8.4 0c0-2.4-1.6-4.8-4.2-7.6z" fill="#ff8f00" />
+    </svg>
+    <div>
+      <h1>Arrêté du 31 janv. 1986</h1>
+      <p>Sécurité incendie — Bâtiments d'habitation</p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ONGLET 1 : ASSISTANT DE CLASSEMENT -->
+  <div id="tab-calc" class="tab-content active">
+    <div class="card">
+      <h2>🧭 Trouver la famille</h2>
+      <p style="color: var(--muted); font-size: 0.85rem;">Répondez aux critères pour déterminer la famille réglementaire du bâtiment (Art. 3).</p>
+
+      <label for="typeBat">Type d'habitation :</label>
+      <select id="typeBat" onchange="toggleFields()">
+        <option value="collectif">Habitation collective (Immeuble)</option>
+        <option value="individuel">Habitation individuelle (Maison / Bande)</option>
+      </select>
+
+      <div id="indivFields" style="display:none;">
+        <label for="indivType">Configuration :</label>
+        <select id="indivType">
+          <option value="isole">Isolée, jumelée ou en bande (RDC ou R+1 max)</option>
+          <option value="bandeR1">En bande (R+1, structures non indépendantes)</option>
+        </select>
+      </div>
+
+      <div id="collFields">
+        <label for="niveaux">Nombre d'étages sur RDC (ex: R+3 = 3) :</label>
+        <input type="number" id="niveaux" value="3" min="0" max="50">
+
+        <label for="hauteur">Hauteur du plancher bas du logement le plus haut (m) :</label>
+        <input type="number" id="hauteur" value="10" min="0" max="100" step="0.5">
+
+        <label for="acces">Distance entre porte de cage d'escalier et voie échelles :</label>
+        <select id="acces">
+          <option value="moins50">50 m ou moins (voie échelles accessible)</option>
+          <option value="plus50">Plus de 50 m</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="calculerFamille()">Déterminer la famille</button>
+
+      <div id="resultat" class="result-box">
+        <h3 id="resTitre">Résultat</h3>
+        <p id="resDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONGLET 2 : FICHES FAMILLES -->
+  <div id="tab-familles" class="tab-content">
+    <div class="card">
+      <h2>1re Famille</h2>
+      <span class="badge">Individuelles isolées / jumelées ≤ R+1</span>
+      <span class="badge">En bande RDC ou R+1 (structures indépendantes)</span>
+      <p><strong>Stabilité au feu :</strong> SF 1/4 h (15 min) pour l'ossature.</p>
+      <p><strong>Planchers :</strong> CF 1/4 h (15 min).</p>
+      <p><strong>Parois séparatives (en bande) :</strong> CF 1/2 h (30 min).</p>
+    </div>
+
+    <div class="card">
+      <h2>2e Famille</h2>
+      <span class="badge">Individuelles > R+1</span>
+      <span class="badge">Collectifs ≤ R+3</span>
+      <p><strong>Stabilité au feu :</strong> SF 1/2 h (30 min).</p>
+      <p><strong>Planchers :</strong> CF 1/2 h (30 min).</p>
+      <p><strong>Escaliers :</strong> En matériaux A2-s2,d0 (ou bois massif en collectif R+3 max). Pas d'obligation d'encloisonnement si accès direct, sinon désenfumage ou exutoire.</p>
+      <p><strong>Désenfumage escalier :</strong> Exutoire ≥ 1 m² en partie haute (commande manuelle en bas de cage).</p>
+    </div>
+
+    <div class="card">
+      <h2>3e Famille A (3A)</h2>
+      <span class="badge">Plancher bas ≤ 28 m</span>
+      <span class="badge">≤ R+7</span>
+      <span class="badge">Distance voie échelles ≤ 50 m</span>
+      <p><strong>Stabilité au feu :</strong> SF 1 h.</p>
+      <p><strong>Planchers :</strong> CF 1 h.</p>
+      <p><strong>Escaliers :</strong> Encloisonnés, murs CF 1 h, portes PF 1/2 h avec ferme-porte.</p>
+      <p><strong>Désenfumage :</strong> Escalier avec exutoire ≥ 1 m² (commande RDC).</p>
+      <p><strong>Circulations horizontales :</strong> Désenfumage mécanique ou naturel selon configuration (généralement non exigé si l'escalier est directement ventilé, sauf cas particuliers).</p>
+    </div>
+
+    <div class="card">
+      <h2>3e Famille B (3B)</h2>
+      <span class="badge">Plancher bas ≤ 28 m</span>
+      <span class="badge">Ne répond pas à 3A (> R+7 ou > 50 m)</span>
+      <p><strong>Stabilité au feu :</strong> SF 1 h. <strong>Planchers :</strong> CF 1 h.</p>
+      <p><strong>Escaliers :</strong> À l'abri des fumées (protégés) ou à l'air libre.</p>
+      <p><strong>Circulations horizontales :</strong> <strong>Désenfumage obligatoire</strong> (amenée d'air bas + extraction haute ≥ 1 m³/s par bouche, ou balayage naturel).</p>
+      <p><strong>Colonne sèche :</strong> Obligatoire (DN 65) si escalier protégé (pour immeubles de plus de 18 m ou selon accès).</p>
+      <p><strong>Éclairage de sécurité :</strong> Obligatoire dans les circulations et escaliers (autonomie 1h).</p>
+    </div>
+
+    <div class="card">
+      <h2>4e Famille</h2>
+      <span class="badge">Plancher bas > 28 m et ≤ 50 m</span>
+      <p><strong>Stabilité au feu :</strong> SF 1 h 30. <strong>Planchers :</strong> CF 1 h 30.</p>
+      <p><strong>Escaliers :</strong> 2 escaliers obligatoires (ou 1 escalier à l'abri des fumées sous conditions strictes) protégés par SAS.</p>
+      <p><strong>Circulations :</strong> Désenfumage mécanique obligatoire + commande manuelle et par détection incendie.</p>
+      <p><strong>Colonne sèche :</strong> Obligatoire dans chaque cage d'escalier.</p>
+      <p><strong>Alarme & Détection :</strong> Détection automatique dans les circulations + alarme.</p>
+    </div>
+  </div>
+
+  <!-- ONGLET 3 : INFOS & ÉQUIPEMENTS -->
+  <div id="tab-infos" class="tab-content">
+    <div class="search-bar">
+      <input type="text" id="searchInput" onkeyup="filtrerInfos()" placeholder="🔍 Rechercher (ex: colonne, parking, porte, désenfumage...)">
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">🚒 Colonnes sèches <span>+</span></div>
+      <div class="accordion-body">
+        Obligatoires dans les bâtiments de <strong>3e famille B</strong> et <strong>4e famille</strong>.<br>
+        • Diamètre : 65 mm (prises simples DN 40 ou doubles DN 40 + DN 65).<br>
+        • Emplacement : Raccord d'alimentation en façade (accessible à moins de 60 m d'un poteau incendie).<br>
+        • Vérification : Annuelle visuelle + essai sous pression périodique.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">💨 Désenfumage (Exutoires & DENFC) <span>+</span></div>
+      <div class="accordion-body">
+        • <strong>Escaliers (2e, 3eA) :</strong> Exutoire en partie haute de surface géométrique minimale <strong>1 m²</strong>. Commande manuelle au RDC.<br>
+        • <strong>Circulations (3eB, 4e) :</strong> Amenées d'air et évacuations de fumées en alternance. Commande manuelle + asservissement éventuel.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">🚗 Parcs de stationnement couverts <span>+</span></div>
+      <div class="accordion-body">
+        Concerne les parkings de 100 m² à 6 000 m² liés à l'habitation.<br>
+        • <strong>Extincteurs :</strong> 1 extincteur portatif pour 15 véhicules (eau + additif ou poudre) + bac à sable (100L) près de la rampe.<br>
+        • <strong>Désenfumage :</strong> Naturel ou mécanique (12 volumes/heure ou 900 m³/h par véhicule en extraction).<br>
+        • <strong>Coupure d'urgence :</strong> Arrêt de la ventilation et de l'éclairage près des issues.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">🚪 Portes palières et blocs-portes <span>+</span></div>
+      <div class="accordion-body">
+        • <strong>Logements :</strong> Porte palière PF 1/2 h (EI 30) en 3e et 4e familles.<br>
+        • <strong>Escaliers :</strong> Portes PF 1/2 h (E 30) avec ferme-porte et ouverture dans le sens de l'évacuation.<br>
+        • <strong>Caves / Celliers :</strong> Portes PF 1/2 h entre le volume des caves et les circulations.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">💡 Éclairage de sécurité (BAES) <span>+</span></div>
+      <div class="accordion-body">
+        Obligatoire dans les <strong>3e famille B</strong> et <strong>4e famille</strong> (circulations horizontales et escaliers), ainsi que dans les parcs de stationnement.<br>
+        • Autonomie : 1 heure minimum.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">🔧 Vérifications techniques (Art. 101 & 103) <span>+</span></div>
+      <div class="accordion-body">
+        Le propriétaire ou le syndic doit faire vérifier <strong>au moins 1 fois par an</strong> par des techniciens qualifiés :<br>
+        • Désenfumage (exutoires, commandes, extracteurs)<br>
+        • Colonnes sèches et moyens de secours<br>
+        • Détection automatique et éclairage de sécurité<br>
+        • Portes coupe-feu et ferme-portes.<br>
+        Toutes les interventions sont consignées dans le <strong>registre de sécurité</strong>.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">📏 Seuil IGH (> 50 m) <span>+</span></div>
+      <div class="accordion-body">
+        Si le plancher bas du logement le plus haut est situé à <strong>plus de 50 mètres</strong> du niveau accessible aux engins de secours, le bâtiment n'est plus soumis à l'arrêté du 31 janvier 1986 mais à la réglementation des <strong>Immeubles de Grande Hauteur (IGH)</strong>.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION BASSE -->
+<nav class="bottom-nav">
+  <button class="active" onclick="switchTab('calc', this)"><span class="icon">🧭</span>Assistant</button>
+  <button onclick="switchTab('familles', this)"><span class="icon">🏢</span>Familles</button>
+  <button onclick="switchTab('infos', this)"><span class="icon">📚</span>Infos & Normes</button>
+</nav>
+
+<script>
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.bottom-nav button').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleFields() {
+    const type = document.getElementById('typeBat').value;
+    document.getElementById('indivFields').style.display = type === 'individuel' ? 'block' : 'none';
+    document.getElementById('collFields').style.display = type === 'collectif' ? 'block' : 'none';
+    document.getElementById('resultat').style.display = 'none';
+  }
+
+  function calculerFamille() {
+    const type = document.getElementById('typeBat').value;
+    const resBox = document.getElementById('resultat');
+    const resTitre = document.getElementById('resTitre');
+    const resDesc = document.getElementById('resDesc');
+
+    let titre = "";
+    let desc = "";
+
+    if (type === 'individuel') {
+      const indivType = document.getElementById('indivType').value;
+      if (indivType === 'isole') {
+        titre = "1re Famille";
+        desc = "Habitation individuelle isolée, jumelée ou en bande à structures indépendantes (R+1 max).";
+      } else {
+        titre = "2e Famille";
+        desc = "Habitation individuelle en bande R+1 dont les structures ne sont pas indépendantes (ou > R+1).";
+      }
+    } else {
+      const niveaux = parseInt(document.getElementById('niveaux').value) || 0;
+      const hauteur = parseFloat(document.getElementById('hauteur').value) || 0;
+      const acces = document.getElementById('acces').value;
+
+      if (hauteur > 50) {
+        titre = "⚠️ Hors Arrêté 1986 : IGH";
+        desc = "Le plancher bas dépasse 50 m : relève de la réglementation Immeuble de Grande Hauteur (IGH).";
+      } else if (hauteur > 28) {
+        titre = "4e Famille";
+        desc = "Plancher bas > 28 m et ≤ 50 m. SF 1h30, désenfumage mécanique obligatoire, colonne sèche et éclairage de sécurité.";
+      } else if (niveaux <= 3) {
+        titre = "2e Famille";
+        desc = "Collectif jusqu'à R+3. SF 1/2h, exutoire d'escalier ≥ 1 m².";
+      } else {
+        if (niveaux <= 7 && acces === 'moins50') {
+          titre = "3e Famille A (3A)";
+          desc = "Plancher bas ≤ 28 m, ≤ R+7 et accès voie échelles ≤ 50 m. SF 1h, escaliers encloisonnés.";
+        } else {
+          titre = "3e Famille B (3B)";
+          desc = "Plancher bas ≤ 28 m mais > R+7 ou accès > 50 m. SF 1h, désenfumage des circulations obligatoire, colonne sèche et BAES.";
+        }
+      }
+    }
+
+    resTitre.innerText = titre;
+    resDesc.innerText = desc;
+    resBox.style.display = 'block';
+  }
+
+  function toggleAcc(header) {
+    const body = header.nextElementSibling;
+    const span = header.querySelector('span');
+    if (body.classList.contains('open')) {
+      body.classList.remove('open');
+      span.innerText = '+';
+    } else {
+      body.classList.add('open');
+      span.innerText = '-';
+    }
+  }
+
+  function filtrerInfos() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.accordion').forEach(acc => {
+      const text = acc.innerText.toLowerCase();
+      acc.style.display = text.includes(query) ? 'block' : 'none';
+    });
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
